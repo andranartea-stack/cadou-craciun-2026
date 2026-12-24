@@ -10,6 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var pages = Array.from(document.querySelectorAll('.page'));
+    function go(n) {
+      pages.forEach(function (p, i) { p.classList.toggle('active', i === n); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-next]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); go(1); });
+    });
+    var nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var idx = pages.findIndex(function (p) { return p.classList.contains('active'); });
+        if (idx >= 0 && idx < pages.length - 1) go(idx + 1);
+      });
+    }
+  });
+</script>
 <body>
   <div class="grain"></div>
   <main class="app">
