@@ -51,7 +51,7 @@ function goBack() {
   if (currentPage > 0) showPage(currentPage - 1);
 }
 nextBtn.addEventListener('click', () => currentPage === 0 ? showPage(1) : goNext());
-document.querySelector('[data-next]')?.addEventListener('click', () => showPage(1));
+document.querySelectorAll('[data-next]').forEach(btn => btn.addEventListener('click', () => showPage(1)));
 backBtn.addEventListener('click', goBack);
 continueBtn.addEventListener('click', () => {
   transitionScreen.classList.remove('show');
@@ -258,3 +258,6 @@ document.getElementById('soundToggle').addEventListener('click', e => {
   e.currentTarget.textContent = e.currentTarget.classList.contains('on') ? '♪' : '♫';
 });
 showPage(0);
+```[cite: 24]
+
+Dacă tot nu merge nici butonul de jos (`START ↗`), spune-mi ce apare exact pe ecran (sau dacă îți dă vreo eroare) și verificăm imediat.
