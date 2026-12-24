@@ -51,6 +51,7 @@ function goBack() {
   if (currentPage > 0) showPage(currentPage - 1);
 }
 nextBtn.addEventListener('click', () => currentPage === 0 ? showPage(1) : goNext());
+document.querySelector('[data-next]')?.addEventListener('click', () => showPage(1));
 backBtn.addEventListener('click', goBack);
 continueBtn.addEventListener('click', () => {
   transitionScreen.classList.remove('show');
