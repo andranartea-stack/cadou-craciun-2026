@@ -29,6 +29,123 @@
     }
   });
 </script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var placed = {};
+    var page = document.getElementById('scrapPage');
+    var container = document.getElementById('placedItems');
+    var placeholder = document.getElementById('scrapPlaceholder');
+    var countEl = document.getElementById('scrapCount');
+    var fillEl = document.getElementById('scrapFill');
+    var physicalBtn = document.getElementById('physicalBtn');
+
+    var markup = {
+      photo1: '<span class="mini-photo">ROME<br>♡</span>',
+      heart: '<span class="big-sticker">♡</span>',
+      ticket: '<span class="ticket">ADMIT ONE<br>DATE NIGHT</span>',
+      photo2: '<span class="mini-photo green-mini">2026<br>US</span>',
+      star: '<span class="big-sticker">✳</span>',
+      note: '<span class="note">more memories<br>to come...</span>',
+      bow: '<span class="big-sticker">🎀</span>'
+    };
+
+    var activeDrag = null;
+
+    function addPieceAt(id, clientX, clientY) {
+      if (!id || placed[id] || !container || !markup[id] || !page) return;
+      placed[id] = true;
+
+      var rect = page.getBoundingClientRect();
+      var el = document.createElement('div');
+      el.className = 'placed-item';
+      el.style.position = 'absolute';
+      el.style.setProperty('--rot', (Math.random() * 12 - 6).toFixed(1) + 'deg');
+      el.innerHTML = markup[id];
+
+      if (typeof clientX === 'number' && typeof clientY === 'number') {
+        var x = Math.max(12, Math.min(rect.width - 70, clientX - rect.left - 30));
+        var y = Math.max(28, Math.min(rect.height - 70, clientY - rect.top - 30));
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+      }
+
+      container.appendChild(el);
+
+      var src = document.querySelector('.scrap-item[data-item="' + id + '"]');
+      if (src) {
+        src.classList.add('selected');
+        src.style.opacity = '.35';
+        src.style.pointerEvents = 'none';
+      }
+
+      if (placeholder) placeholder.style.display = 'none';
+      var total = Object.keys(placed).length;
+      if (countEl) countEl.textContent = total + ' / 7 pieces placed';
+      if (fillEl) fillEl.style.width = (total / 7 * 100) + '%';
+      if (total === 7 && physicalBtn) physicalBtn.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.scrap-item').forEach(function (item) {
+      item.addEventListener('pointerdown', function (e) {
+        var id = item.getAttribute('data-item');
+        if (!id || placed[id]) return;
+
+        var ghost = item.cloneNode(true);
+        ghost.style.position = 'fixed';
+        ghost.style.left = (e.clientX - 40) + 'px';
+        ghost.style.top = (e.clientY - 40) + 'px';
+        ghost.style.width = '84px';
+        ghost.style.zIndex = '9999';
+        ghost.style.pointerEvents = 'none';
+        ghost.style.opacity = '0.9';
+        document.body.appendChild(ghost);
+
+        activeDrag = { id: id, ghost: ghost, moved: false, startX: e.clientX, startY: e.clientY };
+        item.setPointerCapture(e.pointerId);
+      });
+
+      item.addEventListener('pointermove', function (e) {
+        if (!activeDrag) return;
+        if (Math.hypot(e.clientX - activeDrag.startX, e.clientY - activeDrag.startY) > 8) {
+          activeDrag.moved = true;
+        }
+        activeDrag.ghost.style.left = (e.clientX - 40) + 'px';
+        activeDrag.ghost.style.top = (e.clientY - 40) + 'px';
+
+        if (page) {
+          var r = page.getBoundingClientRect();
+          var over = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          page.classList.toggle('dragover', over);
+        }
+      });
+
+      item.addEventListener('pointerup', function (e) {
+        if (!activeDrag) return;
+        var drag = activeDrag;
+        activeDrag = null;
+        if (drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
+        if (page) page.classList.remove('dragover');
+
+        if (page) {
+          var r = page.getBoundingClientRect();
+          var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          if (inside) {
+            addPieceAt(drag.id, e.clientX, e.clientY);
+          }
+        }
+      });
+
+      item.addEventListener('pointercancel', function () {
+        if (activeDrag && activeDrag.ghost && activeDrag.ghost.parentNode) {
+          activeDrag.ghost.parentNode.removeChild(activeDrag.ghost);
+        }
+        activeDrag = null;
+        if (page) page.classList.remove('dragover');
+      });
+    });
+  });
+</script>
+  
 <body>
   <div class="grain"></div>
   <main class="app">
