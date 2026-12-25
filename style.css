@@ -12,3 +12,12 @@ button,a{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;pa
 .memory-modal{display:none;position:fixed;inset:0;background:#20251fcc;z-index:40;place-items:center;padding:20px}.memory-modal.show{display:grid}.modal-card{background:var(--cream);max-width:440px;width:100%;padding:35px;position:relative;box-shadow:8px 8px 0 var(--red);animation:pageIn .3s}.modal-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:27px}.modal-card h3{font:600 30px "Playfair Display";margin:10px 0}.modal-card p:last-child{line-height:1.7;color:#56594f}
 @media(max-width:700px){.app{padding:16px 20px 90px}.topline{gap:10px}.progress-wrap{width:auto;flex:1;max-width:220px}.progress-wrap>span{font-size:6px}.hero-grid{grid-template-columns:1fr;min-height:auto;padding-top:35px}.hero-art{height:280px;grid-row:1}.sunburst{width:230px;height:230px}.gift-box{transform:scale(.8) rotate(-5deg)}.hero-copy{padding-bottom:20px}.page{padding-top:32px}.wrapped-page{margin:20px -20px 0;padding:30px 20px}.wrapped-slide{min-height:430px}.wrapped-title{font-size:clamp(43px,12vw,70px)}.mega-number{margin-top:75px}.memory-grid{grid-template-columns:repeat(2,1fr);gap:10px}.memory-card{min-height:200px}.memory-card img,.photo-placeholder{height:125px}.memory-card strong{font-size:14px}.scrapbook-layout{grid-template-columns:1fr}.scrap-items{grid-template-columns:repeat(4,1fr);order:2}.scrap-page{order:1;min-height:320px}.scrap-item{min-height:75px}.receipt{padding:25px 20px}.receipt-head h2{font-size:34px}.receipt-lines div{font-size:7px}.coupon-main{padding:20px 16px}.coupon{grid-template-columns:1fr 45px}.coupon h3{font-size:43px}.coupon-bottom{font-size:6px}.letter-content{padding:25px 22px}.nav-footer{padding:12px 20px}.nav-footer span{font-size:7px}.bottom-note{font-size:7px}.page-heading h2,.letter-intro h2{font-size:55px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.scrap-item img {
+  width: 68px;
+  height: 74px;
+  object-fit: cover;
+  border: 3px solid #fffdf7;
+  box-shadow: 0 2px 6px rgba(0,0,0,.16);
+  display: block;
+  pointer-events: none;
+}
